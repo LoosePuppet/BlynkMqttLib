@@ -16,12 +16,12 @@ struct blynk_msg {
 	bool retain;
 };
 
-int blynk_init();
-int blynk_conn_cb_set();
-int blynk_dc_cb_set();
-int blynk_msg_cb_set();
-int blynk_connect();
-int blynk_send();
-int blynk_cleanup();
+int blynk_init(struct blynk_mqtt blynk);
+int blynk_conn_cb_set(struct blynk_mqtt blynk, void (* connect)(struct blynk_mqtt, void *, int));
+int blynk_dc_cb_set(struct blynk_mqtt blynk, void (* disconn)(struct blynk_mqtt, void *, int));
+int blynk_msg_cb_set(struct blynk_mqtt blynk, void (* message)(struct blynk_mqtt, void *, struct blynk_msg *));
+int blynk_connect(struct blynk_mqtt blynk, char *auth_token);
+int blynk_send(struct blynk_mqtt blynk, const char *topic, int payloadlen, const void *payload);
+int blynk_cleanup(struct blynk_mqtt blynk);
 
 #endif
